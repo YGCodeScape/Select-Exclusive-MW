@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MARLOW — Classic Menswear for Every Generation</title>
+    <title>Select Exclusive MW — Classic Menswear for Every Generation</title>
 
     <!-- Google Fonts: Instrument Serif (Editorial Display), Plus Jakarta Sans (Modern Geometric), Space Mono (Atelier Specs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
                 <a href="#collection" class="nav-link"><span>Collection</span></a>
                 <a href="#fits" class="nav-link"><span>Generations</span></a>
                 <a href="#reels" class="nav-link"><span>Reels</span></a>
-                <a href="#atelier" class="nav-link"><span>Atelier</span></a>
+                <a href="#about" class="nav-link"><span>About</span></a>
             </nav>
 
             <!-- Right: Inquiry Action -->
@@ -58,7 +58,11 @@
         <div id="mobile-nav-panel" class="mobile-nav-panel">
             <div>
                 <div class="mobile-nav-header">
-                    <span class="brand-wordmark small">MARLOW</span>
+                    
+                <a href="#top" class="brand-wordmark" aria-label="Select Exclusive MW Home">
+                    <span class="brand-name-main">Select</span>
+                    <span class="brand-name-sub">Exclusive MW</span>
+                </a>
                     <button type="button" id="close-mobile-nav" class="icon-btn" aria-label="Close menu">
                         <svg class="icon-md" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -69,7 +73,7 @@
                     <a href="#collection" class="mobile-nav-link">Collection</a>
                     <a href="#fits" class="mobile-nav-link">All Age Fits</a>
                     <a href="#reels" class="mobile-nav-link">Instagram Reels</a>
-                    <a href="#atelier" class="mobile-nav-link">Craft &amp; Fabrics</a>
+                    <a href="#about" class="mobile-nav-link">About &amp; Reviews</a>
                 </nav>
             </div>
             <div class="mobile-nav-footer">
@@ -135,65 +139,60 @@
             </div>
         </section>
 
-        <!-- ALL AGE GROUPS / FIT PHILOSOPHY -->
+        <!-- FIT PHILOSOPHY -->
         <section id="fits" class="fits-section">
-            <div class="container">
-                <div class="section-header reveal-up">
-                    <div>
-                        <p class="eyebrow">Designed for Every Generation</p>
-                        <h2 class="section-title">Three Proportions. One Standard.</h2>
-                    </div>
-                    <p class="section-desc">
-                        We cut every garment across thoughtfully graded silhouettes so younger men, professionals, and mature gentlemen find an effortless drape.
-                    </p>
-                </div>
+            <div class="container fits-header reveal-up">
+                <h2 class="fits-heading">Designed for Every Generation</h2>
+            </div>
 
-                <div class="fits-grid">
-                    <!-- Fit 1 -->
-                    <div class="fit-card reveal-up">
-                        <div>
-                            <span class="fit-index">01 / CONTEMPORARY</span>
-                            <h3 class="fit-title">Modern Tailored</h3>
-                            <p class="fit-copy">
-                                Clean shoulder lines with a gently tapered waist and crisp hem. Ideal for younger frames and sharp everyday dressing.
-                            </p>
-                        </div>
-                        <button type="button" onclick="filterByFit('Contemporary')" class="fit-action">
-                            <span>View Contemporary Pieces</span>
-                            <span>&rarr;</span>
-                        </button>
-                    </div>
+            <div class="fits-grid">
+                <!-- Fit 1: Comfort -->
+                <button type="button" onclick="filterByFit('Comfort')" class="fit-panel reveal-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=85"
+                        alt="Comfort Fit Product"
+                        class="fit-panel-img fit-panel-img--default"
+                    />
+                    <img
+                        src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&w=900&q=85"
+                        alt="Model wearing Comfort Fit"
+                        class="fit-panel-img fit-panel-img--hover"
+                    />
+                    <div class="fit-panel-scrim" aria-hidden="true"></div>
+                    <span class="fit-panel-label">View Comfort Pieces</span>
+                </button>
 
-                    <!-- Fit 2 -->
-                    <div class="fit-card reveal-up">
-                        <div>
-                            <span class="fit-index">02 / CLASSIC</span>
-                            <h3 class="fit-title">Timeless Regular</h3>
-                            <p class="fit-copy">
-                                Balanced room through the chest and thigh with structured collars. Our signature proportion suited for work and formal occasions.
-                            </p>
-                        </div>
-                        <button type="button" onclick="filterByFit('Classic')" class="fit-action">
-                            <span>View Classic Pieces</span>
-                            <span>&rarr;</span>
-                        </button>
-                    </div>
+                <!-- Fit 2: Classic -->
+                <button type="button" onclick="filterByFit('Classic')" class="fit-panel reveal-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=85"
+                        alt="Classic Fit Product"
+                        class="fit-panel-img fit-panel-img--default"
+                    />
+                    <img
+                        src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85"
+                        alt="Model wearing Classic Fit"
+                        class="fit-panel-img fit-panel-img--hover"
+                    />
+                    <div class="fit-panel-scrim" aria-hidden="true"></div>
+                    <span class="fit-panel-label">View Classic Pieces</span>
+                </button>
 
-                    <!-- Fit 3 -->
-                    <div class="fit-card reveal-up">
-                        <div>
-                            <span class="fit-index">03 / RELAXED</span>
-                            <h3 class="fit-title">Generous Comfort</h3>
-                            <p class="fit-copy">
-                                Unhurried drape, breathable weaves, and soft-waist tailoring crafted for all-day ease and mature silhouettes.
-                            </p>
-                        </div>
-                        <button type="button" onclick="filterByFit('Relaxed')" class="fit-action">
-                            <span>View Relaxed Pieces</span>
-                            <span>&rarr;</span>
-                        </button>
-                    </div>
-                </div>
+                <!-- Fit 3: Relaxed -->
+                <button type="button" onclick="filterByFit('Relaxed')" class="fit-panel reveal-up">
+                    <img
+                        src="https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?auto=format&fit=crop&w=900&q=85"
+                        alt="Relaxed Fit Product"
+                        class="fit-panel-img fit-panel-img--default"
+                    />
+                    <img
+                        src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=85"
+                        alt="Model wearing Relaxed Fit"
+                        class="fit-panel-img fit-panel-img--hover"
+                    />
+                    <div class="fit-panel-scrim" aria-hidden="true"></div>
+                    <span class="fit-panel-label">View Relaxed Pieces</span>
+                </button>
             </div>
         </section>
 
@@ -222,7 +221,7 @@
                 <div class="fit-filter-group">
                     <span class="filter-label">Fit / Age Profile:</span>
                     <button type="button" data-fit="All" class="fit-btn active">All Fits</button>
-                    <button type="button" data-fit="Contemporary" class="fit-btn">Contemporary</button>
+                    <button type="button" data-fit="Comfort" class="fit-btn">Comfort</button>
                     <button type="button" data-fit="Classic" class="fit-btn">Classic</button>
                     <button type="button" data-fit="Relaxed" class="fit-btn">Relaxed</button>
                 </div>
@@ -236,15 +235,18 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- INTERACTIVE INSTAGRAM REELS & TESTIMONIALS                -->
+        <!-- INTERACTIVE INSTAGRAM REELS (STACKED DECK)                -->
         <!-- ========================================================= -->
         <section id="reels" class="reels-section">
-            <div class="container">
-                <div class="section-header reveal-up">
-                    <div>
-                        <p class="eyebrow">Instagram Reels &amp; Client Notes</p>
-                        <h2 class="section-title large">Worn in Real Life</h2>
-                    </div>
+            <div class="container reels-layout">
+                <!-- Left Editorial Info & Controls -->
+                <div class="reels-info reveal-up">
+                    <p class="eyebrow">Instagram Reels</p>
+                    <h2 class="section-title large">Worn in Real Life</h2>
+                    <p class="section-desc">
+                        Tap any reel to watch how our natural-fiber pieces drape and move in everyday wear, then inspect the featured garment directly.
+                    </p>
+
                     <div class="reels-controls">
                         <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="instagram-link">
                             <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
@@ -252,68 +254,137 @@
                                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                             </svg>
-                            <span>@marlow.menswear</span>
+                            <span>@Select Exclusive MW</span>
                         </a>
-                        <div class="reel-scroll-arrows">
-                            <button type="button" id="reel-prev-scroll" class="square-icon-btn" aria-label="Scroll reels left">
+
+                        <div class="reel-deck-arrows">
+                            <button type="button" id="reel-prev-btn" class="square-icon-btn" aria-label="Previous reel">
                                 &larr;
                             </button>
-                            <button type="button" id="reel-next-scroll" class="square-icon-btn" aria-label="Scroll reels right">
+                            <span id="reel-counter" class="reel-counter">01 / 04</span>
+                            <button type="button" id="reel-next-btn" class="square-icon-btn" aria-label="Next reel">
                                 &rarr;
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Horizontal Reel Cards Strip -->
-                <div id="reels-track" class="reels-track">
-                    <!-- Reels injected dynamically via JS -->
+                <!-- Right Stacked Reel Deck -->
+                <div class="reels-stage reveal-up">
+                    <div id="reels-track" class="reels-deck">
+                        <!-- Stacked reel cards injected via JS -->
+                    </div>
+                    <div id="reels-indicators" class="reels-indicators" role="tablist" aria-label="Reel stack indicators">
+                        <!-- Dynamic bar indicators injected via JS -->
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- ATELIER / CRAFT & WHATSAPP CONCIERGE                      -->
+        <!-- ABOUT STORE & CLIENT REVIEWS                              -->
         <!-- ========================================================= -->
-        <section id="atelier" class="atelier-section container">
-            <div class="atelier-grid">
-                <div class="atelier-media reveal-up">
-                    <div class="atelier-image-wrap">
-                        <img
-                            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=85"
-                            alt="Tailoring and Fabric Detail"
-                            onerror="this.src='https://placehold.co/800x1000/E8E5DE/18181B?text=MARLOW+ATELIER'"
-                            class="cover-img"
-                        />
+        <section id="about" class="about-section container">
+            <!-- Top: Compact Store Story + Value Pillars -->
+            <div class="about-top reveal-up">
+                <div class="about-story">
+                    <p class="eyebrow">About Select Exclusive MW</p>
+                    <h2 class="section-title large">
+                        Curated ready-to-wear menswear, stocked for every generation.
+                    </h2>
+                    <p class="about-text">
+                        Every shirt, trouser, and knit in our store is handpicked from trusted mills and stocked ready to wear. Browse our live collection online, enjoy direct in-store discounts, and confirm your size in seconds on WhatsApp.
+                    </p>
+                    <div class="about-cta">
+                        <button type="button" onclick="openDirectWhatsApp()" class="btn btn-primary btn-arrow">
+                            <span>Chat With Our Store</span>
+                            <svg class="icon-xs arrow-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
 
-                <div class="atelier-copy reveal-up">
-                    <p class="eyebrow">Direct Atelier Service</p>
-                    <h2 class="section-title large">
-                        Personal sizing &amp; fabric guidance, one message away.
-                    </h2>
-                    <p class="atelier-text">
-                        We believe buying well-made menswear should feel like visiting a neighborhood tailor. Whether you are selecting a breathable linen shirt for a 22-year-old or pleated wool trousers for a 65-year-old, our team responds directly on WhatsApp with real fabric swatches, exact garment measurements, and nationwide dispatch.
-                    </p>
-
-                    <div class="atelier-pillars">
+                <div class="about-pillars">
+                    <div class="pillar-card">
+                        <span class="pillar-index">01</span>
                         <div>
-                            <h3 class="pillar-title">Fabric Provenance</h3>
-                            <p class="pillar-copy">Long-staple Giza cotton, European flax linen, and extra-fine Australian merino wool.</p>
-                        </div>
-                        <div>
-                            <h3 class="pillar-title">Direct Ordering</h3>
-                            <p class="pillar-copy">Select your preferred color, pattern, and size online—confirm availability and order seamlessly on WhatsApp.</p>
+                            <h3 class="pillar-title">Ready-to-Wear Stock</h3>
+                            <p class="pillar-copy">No waiting weeks for stitching—every featured piece is in stock for immediate dispatch or store pickup.</p>
                         </div>
                     </div>
-
-                    <div class="atelier-cta">
-                        <button type="button" onclick="openDirectWhatsApp()" class="btn btn-primary">
-                            <span>Speak With Our Tailor on WhatsApp</span>
-                            <span>&rarr;</span>
-                        </button>
+                    <div class="pillar-card">
+                        <span class="pillar-index">02</span>
+                        <div>
+                            <h3 class="pillar-title">Direct Store Discounts</h3>
+                            <p class="pillar-copy">Honest local-shop pricing with transparent savings on every garment, without middleman markups.</p>
+                        </div>
                     </div>
+                    <div class="pillar-card">
+                        <span class="pillar-index">03</span>
+                        <div>
+                            <h3 class="pillar-title">WhatsApp Sizing Help</h3>
+                            <p class="pillar-copy">Share your usual size or height on WhatsApp and we will confirm the best fit before you order.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: Client Testimonials -->
+            <div class="reviews-block reveal-up">
+                <div class="reviews-header">
+                    <h3 class="reviews-heading">Trusted by Regulars</h3>
+                    <span class="rating-pill">4.9 &#9733; &middot; Verified Shoppers</span>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review-card">
+                        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="review-quote">
+                            &ldquo;Ordered two Oxford shirts on WhatsApp after checking colors here. The Giza cotton feels crisp all day and the fit was spot on.&rdquo;
+                        </p>
+                        <div class="review-footer">
+                            <div>
+                                <p class="review-author">Rohan Deshmukh</p>
+                                <p class="review-meta">Pune &middot; Contemporary Fit</p>
+                            </div>
+                            <button type="button" onclick="openProductModal('m-01', 0)" class="review-product-link">
+                                Oxford Shirt &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="review-quote">
+                            &ldquo;Bought the Gurkha trousers for my father. Comfortable waist, breathable fabric, and great discount compared to mall brands.&rdquo;
+                        </p>
+                        <div class="review-footer">
+                            <div>
+                                <p class="review-author">Devendra Mehta</p>
+                                <p class="review-meta">Mumbai &middot; Classic Fit</p>
+                            </div>
+                            <button type="button" onclick="openProductModal('m-02', 0)" class="review-product-link">
+                                Gurkha Trouser &rarr;
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="review-card">
+                        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p class="review-quote">
+                            &ldquo;The Irish linen mandarin shirt is my summer staple now. Quick response on WhatsApp and same-day dispatch.&rdquo;
+                        </p>
+                        <div class="review-footer">
+                            <div>
+                                <p class="review-author">Kabir Malhotra</p>
+                                <p class="review-meta">Delhi &middot; Relaxed Fit</p>
+                            </div>
+                            <button type="button" onclick="openProductModal('m-03', 0)" class="review-product-link">
+                                Linen Shirt &rarr;
+                            </button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -327,7 +398,10 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <span class="brand-wordmark small">MARLOW</span>
+                <a href="#top" class="brand-wordmark" aria-label="Select Exclusive MW Home">
+                    <span class="brand-name-main">Select</span>
+                    <span class="brand-name-sub">Exclusive MW</span>
+                </a>
                     <p class="footer-desc">
                         Classic menswear crafted with restraint, natural textiles, and honest proportions for all generations.
                     </p>
@@ -357,14 +431,13 @@
                     <h4 class="footer-heading">Atelier Hours</h4>
                     <p class="footer-hours">
                         Mon &ndash; Sat: 10:30 AM &ndash; 8:00 PM<br>
-                        Sunday: By Appointment<br>
-                        <span class="footer-email">hello@marlowmenswear.com</span>
+                        <span class="footer-email">hello@Select Exclusive MW.com</span>
                     </p>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; <span id="year-now"></span> MARLOW Menswear. All rights reserved.</p>
+                <p>&copy; <span id="year-now"></span> Select Exclusive MW Menswear. All rights reserved.</p>
                 <div class="footer-social">
                     <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
                     <button type="button" onclick="openDirectWhatsApp()" class="footer-btn-link">WhatsApp</button>
@@ -399,11 +472,11 @@
             <div class="modal-details-col">
                 <div class="modal-details-top">
                     <div>
-                        <p id="modal-category" class="modal-category"></p>
                         <h3 id="modal-title" class="modal-title"></h3>
                         <div class="modal-price-row">
                             <p id="modal-price" class="modal-price"></p>
-                            <span id="modal-fit-badge" class="modal-fit-badge"></span>
+                            <p id="modal-original-price" class="modal-original-price"></p>
+                            <span id="modal-discount-badge" class="modal-discount-badge"></span>
                         </div>
                     </div>
 
@@ -416,15 +489,6 @@
                             <span id="modal-color-name" class="selector-value"></span>
                         </div>
                         <div id="modal-colors" class="selector-options"></div>
-                    </div>
-
-                    <!-- Pattern Selection -->
-                    <div class="selector-group">
-                        <div class="selector-header">
-                            <span class="selector-label">Weave / Pattern</span>
-                            <span id="modal-pattern-name" class="selector-value"></span>
-                        </div>
-                        <div id="modal-patterns" class="selector-options"></div>
                     </div>
 
                     <!-- Size Selection -->
@@ -447,72 +511,6 @@
                     </button>
                     <button type="button" id="modal-add-bag-btn" class="btn btn-outline btn-full">
                         Add to WhatsApp Inquiry List
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ========================================================= -->
-    <!-- INTERACTIVE INSTAGRAM REEL VIEWER MODAL                   -->
-    <!-- ========================================================= -->
-    <div id="reel-modal" class="modal-backdrop dark">
-        <div class="reel-player">
-
-            <!-- Background Visual -->
-            <img id="reel-modal-img" src="" alt="Instagram Reel" class="reel-player-bg" />
-            <div class="reel-gradient"></div>
-
-            <!-- Top Bar: Progress & Profile -->
-            <div class="reel-player-top">
-                <div class="reel-progress-track">
-                    <div id="reel-progress-bar"></div>
-                </div>
-
-                <div class="reel-profile-row">
-                    <div class="reel-profile-info">
-                        <div class="reel-avatar">M</div>
-                        <div>
-                            <p id="reel-modal-handle" class="reel-handle"></p>
-                            <p id="reel-modal-meta" class="reel-meta"></p>
-                        </div>
-                    </div>
-                    <div class="reel-top-actions">
-                        <button type="button" id="reel-pause-btn" class="reel-circle-btn" aria-label="Pause or play reel">
-                            <svg id="reel-pause-icon" class="icon-xs" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
-                            </svg>
-                        </button>
-                        <button type="button" id="close-reel-modal" class="reel-circle-btn" aria-label="Close reel">
-                            <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Left/Right Navigation Controls -->
-            <button type="button" id="reel-modal-prev" class="reel-nav-btn prev" aria-label="Previous reel">
-                &larr;
-            </button>
-            <button type="button" id="reel-modal-next" class="reel-nav-btn next" aria-label="Next reel">
-                &rarr;
-            </button>
-
-            <!-- Bottom Overlay: Client Testimonial & Tagged Garment -->
-            <div class="reel-player-bottom">
-                <blockquote id="reel-modal-quote" class="reel-quote"></blockquote>
-                <p id="reel-modal-author" class="reel-author"></p>
-
-                <!-- Tagged Product Card -->
-                <div class="reel-tagged-card">
-                    <div class="reel-tagged-info">
-                        <p class="reel-tagged-label">Featured Piece</p>
-                        <p id="reel-modal-product-name" class="reel-tagged-name"></p>
-                    </div>
-                    <button type="button" id="reel-shop-btn" class="reel-inspect-btn">
-                        Inspect
                     </button>
                 </div>
             </div>
