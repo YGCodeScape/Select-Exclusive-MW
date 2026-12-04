@@ -149,53 +149,24 @@ const PRODUCTS = [
 const REELS = [
     {
         id: "r-1",
-        handle: "@arjun.k_arch",
-        author: "Arjun Kulkarni, 26 — Architect",
         views: "14.2K views",
-        duration: "0:18",
-        quote: "“Finally found an Oxford shirt that drapes cleanly without feeling tight at the shoulders. Ordered two more on WhatsApp the same week.”",
         productId: "m-01",
-        img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80"
+        video: "assets/MWreel1.mp4",
+        poster: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=80"
     },
     {
         id: "r-2",
-        handle: "@dev.mehta",
-        author: "Devendra Mehta, 58 — Restaurateur",
         views: "21.8K views",
-        duration: "0:24",
-        quote: "“At my age, comfort comes first. The relaxed Irish linen shirt breathes through Mumbai summers and still looks sharp for dinner service.”",
         productId: "m-03",
-        img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80"
+        video: "assets/MWreel2.mp4",
+        poster: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=80"
     },
     {
         id: "r-3",
-        handle: "@kabir_styling",
-        author: "Kabir Sen, 34 — Creative Director",
         views: "18.5K views",
-        duration: "0:15",
-        quote: "“The Gurkha pleated trousers have become my daily uniform. Zero fuss, incredible drape, and the WhatsApp sizing help was spot on.”",
         productId: "m-02",
-        img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80"
-    },
-    {
-        id: "r-4",
-        handle: "@rohan.verma",
-        author: "Rohan Verma, 41 — Film Producer",
-        views: "11.4K views",
-        duration: "0:21",
-        quote: "“Wore the unstructured overshirt on a 12-hour shoot and straight to a screening. Minimal, timeless, and built to last.”",
-        productId: "m-05",
-        img: "https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?auto=format&fit=crop&w=700&q=80"
-    },
-    {
-        id: "r-5",
-        handle: "@siddharth.n",
-        author: "Siddharth Nair, 22 — Industrial Designer",
-        views: "9.7K views",
-        duration: "0:16",
-        quote: "“Bought the fine-gauge merino polo for my graduation and my dad ended up ordering the cashmere crewneck from the same link.”",
-        productId: "m-04",
-        img: "https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=700&q=80"
+        video: "assets/MWreel3.mp4",
+        poster: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80"
     }
 ];
 
@@ -548,6 +519,7 @@ function closeBagDrawer() {
    ========================================================= */
 let activeDeckIdx = 0;
 let playingReelIdx = -1;
+let isReelMuted = true;
 
 function renderReels() {
     const track = document.getElementById("reels-track");
@@ -557,13 +529,15 @@ function renderReels() {
         const taggedProduct = PRODUCTS.find((p) => p.id === reel.productId);
         return `
             <div id="reel-card-${idx}" onclick="handleReelCardClick(${idx})" class="reel-card" data-depth="${idx}">
-                <img
-                    src="${reel.img}"
-                    alt="${taggedProduct ? taggedProduct.name : "Select Exclusive MW"}"
-                    loading="lazy"
-                    onerror="this.src='https://placehold.co/540x960/27272A/F8F7F4?text=REEL'"
-                    class="editorial-img"
-                />
+                <video
+                    id="reel-video-${idx}"
+                    class="reel-video"
+                    src="${reel.video}"
+                    poster="${reel.poster}"
+                    preload="${idx === 0 ? "metadata" : "none"}"
+                    playsinline
+                    muted
+                ></video>
                 <div class="reel-card-gradient"></div>
 
                 <!-- Inline Top Progress & Controls (Visible when playing) -->
@@ -572,6 +546,11 @@ function renderReels() {
                         <div id="reel-progress-${idx}" class="reel-progress-bar"></div>
                     </div>
                     <div class="reel-inline-controls">
+                        <button type="button" onclick="event.stopPropagation(); toggleInlineReelMute()" class="reel-circle-btn" aria-label="Mute or unmute reel">
+                            <svg id="reel-mute-icon-${idx}" class="icon-xs" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6m0-6l6 6"/>
+                            </svg>
+                        </button>
                         <button type="button" onclick="event.stopPropagation(); toggleInlineReelPause()" class="reel-circle-btn" aria-label="Pause or play reel">
                             <svg id="reel-pause-icon-${idx}" class="icon-xs" fill="currentColor" viewBox="0 0 24 24">
                                 <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
@@ -584,14 +563,6 @@ function renderReels() {
                         </button>
                     </div>
                 </div>
-
-                <!-- Inline Prev/Next Navigation on Play -->
-                <button type="button" onclick="event.stopPropagation(); stepInlineReel(-1)" class="reel-nav-btn prev" aria-label="Previous reel">
-                    &larr;
-                </button>
-                <button type="button" onclick="event.stopPropagation(); stepInlineReel(1)" class="reel-nav-btn next" aria-label="Next reel">
-                    &rarr;
-                </button>
 
                 <!-- Center Play Icon (Hidden when playing) -->
                 <div class="reel-play-center">
@@ -617,6 +588,25 @@ function renderReels() {
             </div>
         `;
     }).join("");
+
+    // Bind video progress & auto-advance listeners
+    REELS.forEach((_, idx) => {
+        const video = document.getElementById(`reel-video-${idx}`);
+        const bar = document.getElementById(`reel-progress-${idx}`);
+        if (!video) return;
+
+        video.addEventListener("timeupdate", () => {
+            if (playingReelIdx !== idx || !video.duration || !bar) return;
+            const pct = (video.currentTime / video.duration) * 100;
+            bar.style.width = `${pct}%`;
+        });
+
+        video.addEventListener("ended", () => {
+            if (playingReelIdx === idx) {
+                stepInlineReel(1);
+            }
+        });
+    });
 
     if (indicatorsEl) {
         indicatorsEl.innerHTML = REELS.map((_, idx) => `
@@ -691,24 +681,31 @@ function playReelInline(idx) {
     if (stage) stage.classList.add("is-active");
 
     const card = document.getElementById(`reel-card-${idx}`);
-    if (!card) return;
+    const video = document.getElementById(`reel-video-${idx}`);
+    if (!card || !video) return;
+
     card.classList.add("is-playing");
     updateInlinePauseIcon(idx, false);
+    updateInlineMuteIcon(idx, isReelMuted);
 
-    const bar = document.getElementById(`reel-progress-${idx}`);
-    if (typeof gsap !== "undefined" && bar) {
-        reelTimeline = gsap.fromTo(
-            bar,
-            { width: "0%" },
-            {
-                width: "100%",
-                duration: 6,
-                ease: "none",
-                onComplete: () => {
-                    stepInlineReel(1);
-                }
-            }
-        );
+    // Lazy-upgrade current & next video preload for instant playback
+    video.preload = "auto";
+    video.muted = isReelMuted;
+    video.currentTime = 0;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+            video.muted = true;
+            isReelMuted = true;
+            updateInlineMuteIcon(idx, true);
+            video.play().catch(() => {});
+        });
+    }
+
+    const nextIdx = (idx + 1) % REELS.length;
+    const nextVideo = document.getElementById(`reel-video-${nextIdx}`);
+    if (nextVideo && nextVideo.preload === "none") {
+        nextVideo.preload = "metadata";
     }
 }
 
@@ -718,10 +715,27 @@ function stepInlineReel(delta) {
 }
 
 function toggleInlineReelPause() {
-    if (!reelTimeline || playingReelIdx < 0) return;
-    isReelPaused = !isReelPaused;
-    isReelPaused ? reelTimeline.pause() : reelTimeline.resume();
+    if (playingReelIdx < 0) return;
+    const video = document.getElementById(`reel-video-${playingReelIdx}`);
+    if (!video) return;
+
+    if (video.paused) {
+        video.play().catch(() => {});
+        isReelPaused = false;
+    } else {
+        video.pause();
+        isReelPaused = true;
+    }
     updateInlinePauseIcon(playingReelIdx, isReelPaused);
+}
+
+function toggleInlineReelMute() {
+    isReelMuted = !isReelMuted;
+    if (playingReelIdx >= 0) {
+        const video = document.getElementById(`reel-video-${playingReelIdx}`);
+        if (video) video.muted = isReelMuted;
+        updateInlineMuteIcon(playingReelIdx, isReelMuted);
+    }
 }
 
 function updateInlinePauseIcon(idx, paused) {
@@ -732,11 +746,22 @@ function updateInlinePauseIcon(idx, paused) {
         : '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
 }
 
+function updateInlineMuteIcon(idx, muted) {
+    const icon = document.getElementById(`reel-mute-icon-${idx}`);
+    if (!icon) return;
+    icon.innerHTML = muted
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6m0-6l6 6"/>'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>';
+}
+
 function stopInlineReel(clearStage = true) {
-    if (reelTimeline) {
-        reelTimeline.kill();
-        reelTimeline = null;
-    }
+    REELS.forEach((_, idx) => {
+        const video = document.getElementById(`reel-video-${idx}`);
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+    });
     document.querySelectorAll(".reel-card.is-playing").forEach((el) => {
         el.classList.remove("is-playing");
     });
